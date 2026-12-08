@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aouini Mohamed Amine — Développeur Web PHP / Symfony</title>
+<meta name="description" content="Portfolio d'Aouini Mohamed Amine, développeur web PHP, Symfony et SQL Server, spécialisé dans les applications du voyage et du tourisme.">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#5a6478;--navy:#2b3345;--blue:#1a86c8;--blue-d:#12669a;--line:#e1e6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--blue-d)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--navy);z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}
+nav strong{color:#fff}
+nav a{color:#d6deec;text-decoration:none;margin-right:16px;font-size:.93rem}
+nav a:hover{color:#fff;text-decoration:underline}
+header{background:linear-gradient(135deg,var(--navy) 55%,var(--blue) 55.2%);color:#fff;padding:64px 0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero>div{max-width:560px}
+.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15}
+.hero h2{font-weight:400;color:#8fd0f5;margin:8px 0 14px;font-size:1.2rem}
+.hero p{color:#dbe2ee}
+.hero img{width:230px;height:230px;border-radius:50%;object-fit:cover;border:6px solid #fff}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.btn.o{background:transparent;border-color:#fff}
+section{padding:56px 0 8px}
+h3.t{font-size:1.6rem;border-bottom:4px solid var(--blue);display:inline-block;margin-bottom:26px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;border-top:4px solid var(--blue)}
+.card h4{font-size:1.1rem;margin-bottom:6px;line-height:1.35}
+.card p{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{background:#e8f3fb;color:var(--blue-d);border-radius:20px;padding:2px 11px;font-size:.8rem}
+.filters{margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;cursor:pointer;padding:7px 16px;border-radius:20px;border:1px solid var(--blue);background:#fff;color:var(--blue-d)}
+.filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+[hidden]{display:none!important}
+nav .wrap>div{display:flex;flex-wrap:wrap;column-gap:16px}
+nav a{margin-right:0;white-space:nowrap}
+@media(max-width:600px){html{scroll-padding-top:110px}.hero{justify-content:center}.hero img{order:-1;width:170px;height:170px}header{padding:32px 0;background:var(--navy)}.grid{grid-template-columns:1fr}}
+.visit{display:inline-block;margin-top:12px;font-weight:600}
+.time{border-left:3px solid var(--blue);padding-left:22px}
+.time article{margin-bottom:24px}
+.time h4{font-size:1.08rem}
+.time small{color:var(--muted)}
+.time ul{margin-left:18px;color:var(--muted)}
+footer{background:var(--navy);color:#dbe2ee;margin-top:56px;padding:46px 0;text-align:center}
+footer h3{color:#fff;font-size:1.5rem;margin-bottom:12px}
+footer a{color:#8fd0f5}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <strong>Aouini M. Amine</strong>
+  <div><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header><div class="wrap hero">
+  <div>
+    <h1>Aouini Mohamed Amine</h1>
+    <h2>Développeur Web — PHP · Symfony · SQL Server</h2>
+    <p>Je conçois des applications métier et des sites web pour le voyage et le tourisme : back-offices, réservations, tableaux de bord et interfaces avec des systèmes hôteliers.</p>
+    <a class="btn" href="#projets">Voir mes projets</a>
+    <a class="btn o" href="CV-Aouini-Mohamed-Amine.pdf" download>Télécharger mon CV</a>
+  </div>
+  <img src="photo.jpg" alt="Photo d'Aouini Mohamed Amine">
+</div></header>
+
+<main class="wrap">
+
+<section id="apropos">
+  <h3 class="t">À propos</h3>
+  <p>Développeur web avec plus de 10 ans d'expérience, titulaire d'un Mastère en ingénierie des médias (ISAMM). J'interviens de l'analyse du besoin client jusqu'à la maintenance en production : spécifications, conception, développement, évolution et migration d'applications existantes.</p>
+</section>
+
+<section id="competences">
+  <h3 class="t">Compétences</h3>
+  <div class="grid">
+    <div class="card"><h4>Back-end</h4><div class="tags"><span>PHP 8</span><span>Symfony 7.4</span><span>Twig</span><span>PDO</span><span>Composer</span><span>Ruby</span></div></div>
+    <div class="card"><h4>Front-end</h4><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>jQuery</span><span>AJAX</span><span>Bootstrap</span><span>DataTables</span></div></div>
+    <div class="card"><h4>Données et échanges</h4><div class="tags"><span>SQL Server</span><span>MySQL</span><span>Access</span><span>API REST / JSON</span><span>XML</span><span>Excel / PDF</span><span>IMAP</span></div></div>
+    <div class="card"><h4>Conception et outils</h4><div class="tags"><span>Merise</span><span>UML</span><span>VS Code</span><span>NetBeans</span><span>Eclipse</span><span>XAMPP</span></div></div>
+  </div>
+</section>
+
+<section id="projets">
+  <h3 class="t">Projets</h3>
+  <div class="filters" role="group" aria-label="Filtrer les projets">
+    <button data-f="all" aria-pressed="true">Tous</button>
+    <button data-f="app" aria-pressed="false">Applications métier</button>
+    <button data-f="site" aria-pressed="false">Sites web</button>
+    <button data-f="api" aria-pressed="false">Intégrations et outils</button>
+  </div>
+  <div class="grid">
+    <article class="card" data-c="app"><h4>RFT-Web — Back-office tour-opérateur</h4><p>Gestion des dossiers, clients, produits, forfaits, transport et hôtels. Tarifs, stocks, règlements et exports.</p><div class="tags"><span>PHP</span><span>SQL Server</span><span>AdminLTE</span><span>jQuery</span></div></article>
+    <article class="card" data-c="app"><h4>Espace réceptif RFT — migration Symfony</h4><p>Refonte puis migration progressive vers Symfony 7.4 : authentification avec rôles, protection CSRF, requêtes paramétrées, liste des passagers avec export.</p><div class="tags"><span>Symfony 7.4</span><span>Twig</span><span>PDO sqlsrv</span></div></article>
+    <article class="card" data-c="app"><h4>Espace réceptif Thalasso N°1</h4><p>Dossiers, rooming lists, arrivées par hôtel et par vol, passagers et disponibilités, avec des droits par profil.</p><div class="tags"><span>PHP</span><span>SQL Server</span><span>JavaScript</span></div></article>
+    <article class="card" data-c="app"><h4>Brand — Dashboard de réservations</h4><p>Statistiques mensuelles, liste filtrable et détail des réservations, suivi du stock de chambres.</p><div class="tags"><span>PHP</span><span>SQL Server</span><span>API JSON</span></div></article>
+    <article class="card" data-c="app"><h4>Statistiques Thalasso N°1</h4><p>Application sécurisée de statistiques et de suivi d'activité.</p><div class="tags"><span>PHP</span><span>SQL Server</span></div></article>
+    <article class="card" data-c="app"><h4>Facturation</h4><p>Application web de facturation avec connexion et couche API, améliorée sur plusieurs versions.</p><div class="tags"><span>JavaScript</span><span>PHP</span></div></article>
+    <article class="card" data-c="app"><h4>Paramétrage et réservation de forfaits</h4><p>Référentiels de l'activité voyage et gestion des forfaits avec pages de réservation.</p><div class="tags"><span>PHP</span><span>jQuery</span><span>Bootstrap</span></div></article>
+
+    <article class="card" data-c="site"><h4>AT Voyages</h4><p>Vente de voyages Hajj et Omra avec moteur de recherche par destination, ville de départ et type de voyage.</p><div class="tags"><span>Site web</span><span>Voyage</span></div><a class="visit" href="https://www.atvoyages.fr/" target="_blank" rel="noopener">Visiter le site ↗</a></article>
+    <article class="card" data-c="site"><h4>Cap Casamance</h4><p>Vols et séjours vers Cap Skirring (Sénégal), avec recherche et demande de réservation au départ de Paris.</p><div class="tags"><span>Site web</span><span>Voyage</span></div><a class="visit" href="http://capcasamance.com/" target="_blank" rel="noopener">Visiter le site ↗</a></article>
+    <article class="card" data-c="site"><h4>Royal First Travel B2B</h4><p>Portail réservé aux agences partenaires : inscription, connexion et accès sécurisé.</p><div class="tags"><span>Portail B2B</span><span>Accès privé</span></div></article>
+
+    <article class="card" data-c="api"><h4>Hotix — Interface avec les hôtels</h4><p>Envoi des réservations vers le logiciel de gestion hôtelière, synchronisation des chambres et tarifs, import Excel, protection contre les doublons.</p><div class="tags"><span>PHP</span><span>cURL</span><span>API REST</span></div></article>
+    <article class="card" data-c="api"><h4>Lecture automatisée d'e-mails</h4><p>Lecture et exploitation automatique d'une boîte mail via IMAP.</p><div class="tags"><span>PHP</span><span>IMAP</span><span>Composer</span></div></article>
+  </div>
+</section>
+
+<section id="parcours">
+  <h3 class="t">Parcours</h3>
+  <div class="grid">
+    <div class="time">
+      <article><h4>Développeur Web — Logisoft</h4><small>2016 – aujourd'hui</small><ul><li>Spécifications de conception pour les clients</li><li>Développement et maintenance des applications</li><li>Mentorat hebdomadaire entre développeurs</li></ul></article>
+      <article><h4>Développeur Web — MSDEV</h4><small>2011 – 2012</small><ul><li>PBC (ProBusinessCenter)</li><li>Tabarka Music Jazz Festival</li><li>MedicaPlus, tourisme médical</li></ul></article>
+      <article><h4>Stages</h4><small>Tunisie Télécom (2010 – 2011) · STEG (2009 – 2010)</small></article>
+    </div>
+    <div class="time">
+      <article><h4>Formation Symfony</h4><small>GCC Coaching &amp; Consulting · 2024</small></article>
+      <article><h4>Mastère en ingénierie des médias</h4><small>ISAMM · 2015</small></article>
+      <article><h4>Licence en Technique Informatique</h4><small>ISET Zaghouan · 2012</small></article>
+      <article><h4>Baccalauréat Technique Informatique</h4><small>Lycée Hannibal · 2009</small></article>
+      <article><h4>Langues</h4><small>Arabe · Français · Anglais · Espagnol (notions)</small></article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h3>Travaillons ensemble</h3>
+  <p><a href="mailto:aouinimohamedamine1989@gmail.com">aouinimohamedamine1989@gmail.com</a></p>
+  <p><a href="tel:+21629780681">+216 29 78 06 81</a></p>
+  <p>Ezzehra, Jdaida — Mannouba, Tunisie</p>
+</div></footer>
+
+<script>
+const boutons = document.querySelectorAll('.filters button');
+boutons.forEach(b => b.addEventListener('click', () => {
+  boutons.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#projets article').forEach(a => {
+    a.hidden = b.dataset.f !== 'all' && a.dataset.c !== b.dataset.f;
+  });
+}));
+</script>
+</body>
+</html>
