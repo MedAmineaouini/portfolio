@@ -5,128 +5,272 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aouini Mohamed Amine — Développeur Web PHP / Symfony</title>
 <meta name="description" content="Portfolio d'Aouini Mohamed Amine, développeur web PHP, Symfony et SQL Server, spécialisé dans les applications du voyage et du tourisme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#5a6478;--navy:#2b3345;--blue:#1a86c8;--blue-d:#12669a;--line:#e1e6ee}
+/* Univers : le voyage (métier des projets). En-tête mer profonde + carte d'embarquement, puis projets sur fond clair. */
+:root{
+  color-scheme:light;
+  --sea:#08293b;--sea-2:#0d3d52;--lagoon:#0b7f83;--sun:#f5ad3d;--paper:#f2f6f6;--white:#fff;
+  --ink:#10222c;--muted:#52666f;--line:#d8e3e5;
+  --display:"Bricolage Grotesque","Segoe UI",sans-serif;--body:"Instrument Sans","Segoe UI",sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:var(--blue-d)}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;background:var(--navy);z-index:10}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}
-nav strong{color:#fff}
-nav a{color:#d6deec;text-decoration:none;margin-right:16px;font-size:.93rem}
-nav a:hover{color:#fff;text-decoration:underline}
-header{background:linear-gradient(135deg,var(--navy) 55%,var(--blue) 55.2%);color:#fff;padding:64px 0}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.hero>div{max-width:560px}
-.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15}
-.hero h2{font-weight:400;color:#8fd0f5;margin:8px 0 14px;font-size:1.2rem}
-.hero p{color:#dbe2ee}
-.hero img{width:230px;height:230px;border-radius:50%;object-fit:cover;border:6px solid #fff}
-.btn{display:inline-block;margin:22px 10px 0 0;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;background:var(--blue);color:#fff;border:2px solid var(--blue)}
-.btn.o{background:transparent;border-color:#fff}
-section{padding:56px 0 8px}
-h3.t{font-size:1.6rem;border-bottom:4px solid var(--blue);display:inline-block;margin-bottom:26px}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;border-top:4px solid var(--blue)}
-.card h4{font-size:1.1rem;margin-bottom:6px;line-height:1.35}
-.card p{color:var(--muted);font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.tags span{background:#e8f3fb;color:var(--blue-d);border-radius:20px;padding:2px 11px;font-size:.8rem}
-.filters{margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
-.filters button{font:inherit;cursor:pointer;padding:7px 16px;border-radius:20px;border:1px solid var(--blue);background:#fff;color:var(--blue-d)}
-.filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.02rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+a{color:var(--lagoon)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:22px;padding-right:22px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(8,41,59,.94);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--display);font-weight:800;color:var(--white);text-decoration:none;font-size:1.15rem}
+.logo span{color:var(--sun)}
+.menu{display:flex;flex-wrap:wrap;gap:4px 22px}
+.menu a{color:#c4d8e0;text-decoration:none;font-size:.94rem;font-weight:500}
+.menu a:hover{color:var(--sun)}
+
+header{background:radial-gradient(900px 500px at 85% 0%,#11586a 0%,transparent 70%),var(--sea);color:var(--white);padding:76px 0 88px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.role{color:var(--sun);font-weight:600;margin-bottom:18px}
+header h1{font-size:clamp(2.4rem,5.6vw,4.1rem);font-weight:800;letter-spacing:-.025em}
+header p.lead{color:#c4d8e0;font-size:1.14rem;max-width:34em;margin-top:22px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 24px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--sun);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--sun);color:var(--sea)}
+.btn.ghost{color:var(--white);border-color:#547b8c}
+.btn.ghost:hover{border-color:var(--white)}
+
+/* Carte d'embarquement */
+.pass{background:var(--white);color:var(--ink);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform:rotate(2deg);transition:transform .35s;max-width:410px;width:100%;justify-self:end}
+.pass:hover{transform:rotate(0)}
+.pass-top{display:flex;gap:18px;align-items:center;padding:24px}
+.pass-top img{width:104px;height:104px;border-radius:14px;object-fit:cover}
+.label{display:block;color:var(--muted);font-size:.8rem}
+.value{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.3}
+.route{display:flex;align-items:center;gap:12px;padding:4px 24px 22px}
+.route i{flex:1;border-top:2px dashed var(--lagoon);position:relative}
+.route i::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);background:var(--white);padding:0 8px;color:var(--lagoon);font-style:normal;font-size:1.2rem}
+.tear{border-top:2px dashed var(--line);position:relative}
+.tear::before,.tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#0b3649}
+.tear::before{left:-11px}.tear::after{right:-11px}
+.pass-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 24px 24px}
+
+section{padding-top:84px}
+.head{max-width:40em;margin-bottom:34px}
+.head h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin-top:10px}
+
+/* Projets phares */
+.feature{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
+.feature .text{padding:34px}
+.feature h3{font-size:1.5rem;margin-bottom:12px}
+.feature p{color:var(--muted)}
+.feature ul{margin:14px 0 0 18px}
+.feature li{margin:4px 0}
+.feature li::marker{color:var(--lagoon)}
+.visual{background:var(--sea-2);color:var(--white);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.feature:nth-of-type(even) .visual{order:-1}
+.node{border:1px solid #3d7588;background:#124b62;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.node b{font-family:var(--display)}
+.node span{color:#b5d3dc;font-size:.9rem}
+.node.hot{background:var(--sun);border-color:var(--sun);color:var(--sea)}
+.node.hot span{color:var(--sea)}
+.down{text-align:center;color:var(--sun);line-height:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tags span{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:2px 10px;font-size:.83rem;font-weight:500}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 22px}
+.filters button{font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--white);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(8,41,59,.35);border-color:var(--lagoon)}
+.card .kind{color:var(--lagoon);font-size:.83rem;font-weight:600;margin-bottom:8px}
+.card h3{font-size:1.18rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.visit{margin-top:14px;font-weight:600;text-decoration:none}
+.visit:hover{text-decoration:underline}
 [hidden]{display:none!important}
-nav .wrap>div{display:flex;flex-wrap:wrap;column-gap:16px}
-nav a{margin-right:0;white-space:nowrap}
-@media(max-width:600px){html{scroll-padding-top:110px}.hero{justify-content:center}.hero img{order:-1;width:170px;height:170px}header{padding:32px 0;background:var(--navy)}.grid{grid-template-columns:1fr}}
-.visit{display:inline-block;margin-top:12px;font-weight:600}
-.time{border-left:3px solid var(--blue);padding-left:22px}
-.time article{margin-bottom:24px}
-.time h4{font-size:1.08rem}
-.time small{color:var(--muted)}
-.time ul{margin-left:18px;color:var(--muted)}
-footer{background:var(--navy);color:#dbe2ee;margin-top:56px;padding:46px 0;text-align:center}
-footer h3{color:#fff;font-size:1.5rem;margin-bottom:12px}
-footer a{color:#8fd0f5}
+
+.skills{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+.skills dt{font-family:var(--display);font-weight:600;font-size:1.1rem;padding:20px 0;border-bottom:1px solid var(--line)}
+.skills dd{padding:20px 0;border-bottom:1px solid var(--line)}
+.skills .tags{margin-top:0}
+.skills .tags span{background:var(--white);font-size:.9rem;padding:4px 12px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols>div>h3{font-size:1.2rem;margin-bottom:20px}
+.line{list-style:none;border-left:2px solid var(--line)}
+.line li{position:relative;padding:0 0 26px 24px}
+.line li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--lagoon);border:2px solid var(--paper)}
+.line time{display:block;color:var(--lagoon);font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums}
+.line b{display:block}
+.line small{color:var(--muted);font-size:.93rem}
+
+footer{background:var(--sea);color:#c4d8e0;margin-top:90px;padding:70px 0 40px}
+footer h2{color:var(--white);font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+footer .wrap>p{max-width:34em;margin-top:14px}
+footer .legal{border-top:1px solid #1d4a5f;margin-top:50px;padding-top:22px;font-size:.88rem;max-width:none}
+
+@media(max-width:860px){
+  .hero,.feature,.cols{grid-template-columns:1fr}
+  .pass{justify-self:center;transform:none}
+  .feature:nth-of-type(even) .visual{order:0}
+  header{padding:48px 0 60px}
+}
+@media(max-width:560px){
+  html{scroll-padding-top:120px}
+  .feature .text,.visual{padding:24px}
+  .skills{grid-template-columns:1fr}
+  .skills dt{border-bottom:0;padding-bottom:0}
+  .skills dd{padding-top:10px}
+  .pass-top img{width:84px;height:84px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <strong>Aouini M. Amine</strong>
-  <div><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
+  <a class="logo" href="#top">Aouini<span>.</span>dev</a>
+  <div class="menu"><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
 </div></nav>
 
-<header><div class="wrap hero">
+<header id="top"><div class="wrap hero">
   <div>
-    <h1>Aouini Mohamed Amine</h1>
-    <h2>Développeur Web — PHP · Symfony · SQL Server</h2>
-    <p>Je conçois des applications métier et des sites web pour le voyage et le tourisme : back-offices, réservations, tableaux de bord et interfaces avec des systèmes hôteliers.</p>
-    <a class="btn" href="#projets">Voir mes projets</a>
-    <a class="btn o" href="CV-Aouini-Mohamed-Amine.pdf" download>Télécharger mon CV</a>
+    <p class="role">Développeur Web PHP · Symfony · SQL Server</p>
+    <h1>Des applications qui font voyager vos réservations</h1>
+    <p class="lead">Je suis Aouini Mohamed Amine. Je conçois des back-offices, des portails et des interfaces hôtelières pour les professionnels du voyage et du tourisme.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn ghost" href="CV-Aouini-Mohamed-Amine.pdf" download>Télécharger mon CV</a>
+    </div>
   </div>
-  <img src="photo.jpg" alt="Photo d'Aouini Mohamed Amine">
+
+  <div class="pass">
+    <div class="pass-top">
+      <img src="photo.jpg" alt="Photo d'Aouini Mohamed Amine" width="104" height="104">
+      <div><span class="label">Passager</span><span class="value">Aouini Mohamed Amine</span><span class="label">Mannouba, Tunisie</span></div>
+    </div>
+    <div class="route">
+      <div><span class="label">Départ</span><span class="value">Votre besoin</span></div>
+      <i></i>
+      <div><span class="label">Arrivée</span><span class="value">Production</span></div>
+    </div>
+    <div class="tear"></div>
+    <div class="pass-bottom">
+      <div><span class="label">Expérience</span><span class="value">10 ans +</span></div>
+      <div><span class="label">Diplôme</span><span class="value">Mastère</span></div>
+      <div><span class="label">Classe</span><span class="value">Full web</span></div>
+    </div>
+  </div>
 </div></header>
 
 <main class="wrap">
 
-<section id="apropos">
-  <h3 class="t">À propos</h3>
-  <p>Développeur web avec plus de 10 ans d'expérience, titulaire d'un Mastère en ingénierie des médias (ISAMM). J'interviens de l'analyse du besoin client jusqu'à la maintenance en production : spécifications, conception, développement, évolution et migration d'applications existantes.</p>
+<section id="projets">
+  <div class="head"><h2>Projets phares</h2><p>Des applications métier pour des tour-opérateurs, des réceptifs et des hôtels.</p></div>
+
+  <article class="feature">
+    <div class="text">
+      <h3>RFT-Web, le back-office d'un tour-opérateur</h3>
+      <p>Une application complète pour gérer l'activité au quotidien.</p>
+      <ul><li>Dossiers, clients, produits et forfaits</li><li>Vols, affréteurs, hôtels et chambres</li><li>Tarifs, stocks, règlements et exports Excel / PDF</li></ul>
+      <div class="tags"><span>PHP</span><span>SQL Server</span><span>jQuery</span><span>AdminLTE</span></div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="node"><b>Paramétrage</b><span>pays, devises, réseaux</span></div>
+      <div class="node"><b>Produits</b><span>forfaits, hôtels, vols</span></div>
+      <div class="node hot"><b>Réservations</b><span>dossiers clients</span></div>
+      <div class="node"><b>Gestion</b><span>règlements, commissions</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3>Hotix, la liaison avec les hôtels</h3>
+      <p>Les réservations partent vers le logiciel de gestion hôtelière sans ressaisie.</p>
+      <ul><li>Création, modification et annulation</li><li>Registre des envois contre les doublons</li><li>Synchronisation des chambres et tarifs, import Excel</li></ul>
+      <div class="tags"><span>PHP</span><span>cURL</span><span>API REST / JSON</span></div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="node"><b>RFT</b><span>réservation enregistrée</span></div>
+      <div class="down">↓</div>
+      <div class="node hot"><b>API HOTIX</b><span>contrôle et envoi</span></div>
+      <div class="down">↓</div>
+      <div class="node"><b>Hôtel</b><span>chambre réservée</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3>Espace réceptif RFT, vers Symfony 7.4</h3>
+      <p>Une modernisation progressive, module par module, d'une application existante.</p>
+      <ul><li>Architecture MVC avec Twig</li><li>Connexion avec rôles et protection CSRF</li><li>Requêtes SQL paramétrées</li></ul>
+      <div class="tags"><span>Symfony 7.4</span><span>PHP 8.2</span><span>PDO sqlsrv</span></div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="node"><b>PHP classique</b><span>application d'origine</span></div>
+      <div class="down">↓</div>
+      <div class="node"><b>Version 2</b><span>nouvelle présentation</span></div>
+      <div class="down">↓</div>
+      <div class="node hot"><b>Symfony 7.4</b><span>migration en cours</span></div>
+    </div>
+  </article>
+
+  <div class="filters" role="group" aria-label="Filtrer les autres projets">
+    <button type="button" data-f="all" aria-pressed="true">Tous les autres</button>
+    <button type="button" data-f="app" aria-pressed="false">Applications</button>
+    <button type="button" data-f="site" aria-pressed="false">Sites web</button>
+    <button type="button" data-f="api" aria-pressed="false">Outils</button>
+  </div>
+  <div class="grid">
+    <article class="card" data-c="site"><span class="kind">Site web</span><h3>AT Voyages</h3><p>Voyages Hajj et Omra avec recherche par destination, ville de départ et type de voyage.</p><a class="visit" href="https://www.atvoyages.fr/" target="_blank" rel="noopener">Visiter le site ↗</a></article>
+    <article class="card" data-c="site"><span class="kind">Site web</span><h3>Cap Casamance</h3><p>Vols et séjours vers Cap Skirring au Sénégal, avec demande de réservation au départ de Paris.</p><a class="visit" href="http://capcasamance.com/" target="_blank" rel="noopener">Visiter le site ↗</a></article>
+    <article class="card" data-c="site"><span class="kind">Portail privé</span><h3>Royal First Travel B2B</h3><p>Espace réservé aux agences partenaires, avec inscription et connexion sécurisée.</p></article>
+    <article class="card" data-c="app"><span class="kind">Application</span><h3>Espace réceptif Thalasso N°1</h3><p>Dossiers, rooming lists, arrivées par hôtel et par vol, droits par profil.</p></article>
+    <article class="card" data-c="app"><span class="kind">Application</span><h3>Brand, suivi des réservations</h3><p>Statistiques mensuelles, détail des réservations et stock de chambres.</p></article>
+    <article class="card" data-c="app"><span class="kind">Application</span><h3>Statistiques Thalasso N°1</h3><p>Application sécurisée de statistiques et de suivi d'activité.</p></article>
+    <article class="card" data-c="app"><span class="kind">Application</span><h3>Facturation</h3><p>Facturation en ligne avec connexion et API, améliorée sur plusieurs versions.</p></article>
+    <article class="card" data-c="app"><span class="kind">Application</span><h3>Forfaits</h3><p>Paramétrage des référentiels et réservation de forfaits.</p></article>
+    <article class="card" data-c="api"><span class="kind">Outil</span><h3>Lecture automatisée d'e-mails</h3><p>Lecture et exploitation d'une boîte mail par IMAP.</p></article>
+  </div>
 </section>
 
 <section id="competences">
-  <h3 class="t">Compétences</h3>
-  <div class="grid">
-    <div class="card"><h4>Back-end</h4><div class="tags"><span>PHP 8</span><span>Symfony 7.4</span><span>Twig</span><span>PDO</span><span>Composer</span><span>Ruby</span></div></div>
-    <div class="card"><h4>Front-end</h4><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>jQuery</span><span>AJAX</span><span>Bootstrap</span><span>DataTables</span></div></div>
-    <div class="card"><h4>Données et échanges</h4><div class="tags"><span>SQL Server</span><span>MySQL</span><span>Access</span><span>API REST / JSON</span><span>XML</span><span>Excel / PDF</span><span>IMAP</span></div></div>
-    <div class="card"><h4>Conception et outils</h4><div class="tags"><span>Merise</span><span>UML</span><span>VS Code</span><span>NetBeans</span><span>Eclipse</span><span>XAMPP</span></div></div>
-  </div>
-</section>
-
-<section id="projets">
-  <h3 class="t">Projets</h3>
-  <div class="filters" role="group" aria-label="Filtrer les projets">
-    <button data-f="all" aria-pressed="true">Tous</button>
-    <button data-f="app" aria-pressed="false">Applications métier</button>
-    <button data-f="site" aria-pressed="false">Sites web</button>
-    <button data-f="api" aria-pressed="false">Intégrations et outils</button>
-  </div>
-  <div class="grid">
-    <article class="card" data-c="app"><h4>RFT-Web — Back-office tour-opérateur</h4><p>Gestion des dossiers, clients, produits, forfaits, transport et hôtels. Tarifs, stocks, règlements et exports.</p><div class="tags"><span>PHP</span><span>SQL Server</span><span>AdminLTE</span><span>jQuery</span></div></article>
-    <article class="card" data-c="app"><h4>Espace réceptif RFT — migration Symfony</h4><p>Refonte puis migration progressive vers Symfony 7.4 : authentification avec rôles, protection CSRF, requêtes paramétrées, liste des passagers avec export.</p><div class="tags"><span>Symfony 7.4</span><span>Twig</span><span>PDO sqlsrv</span></div></article>
-    <article class="card" data-c="app"><h4>Espace réceptif Thalasso N°1</h4><p>Dossiers, rooming lists, arrivées par hôtel et par vol, passagers et disponibilités, avec des droits par profil.</p><div class="tags"><span>PHP</span><span>SQL Server</span><span>JavaScript</span></div></article>
-    <article class="card" data-c="app"><h4>Brand — Dashboard de réservations</h4><p>Statistiques mensuelles, liste filtrable et détail des réservations, suivi du stock de chambres.</p><div class="tags"><span>PHP</span><span>SQL Server</span><span>API JSON</span></div></article>
-    <article class="card" data-c="app"><h4>Statistiques Thalasso N°1</h4><p>Application sécurisée de statistiques et de suivi d'activité.</p><div class="tags"><span>PHP</span><span>SQL Server</span></div></article>
-    <article class="card" data-c="app"><h4>Facturation</h4><p>Application web de facturation avec connexion et couche API, améliorée sur plusieurs versions.</p><div class="tags"><span>JavaScript</span><span>PHP</span></div></article>
-    <article class="card" data-c="app"><h4>Paramétrage et réservation de forfaits</h4><p>Référentiels de l'activité voyage et gestion des forfaits avec pages de réservation.</p><div class="tags"><span>PHP</span><span>jQuery</span><span>Bootstrap</span></div></article>
-
-    <article class="card" data-c="site"><h4>AT Voyages</h4><p>Vente de voyages Hajj et Omra avec moteur de recherche par destination, ville de départ et type de voyage.</p><div class="tags"><span>Site web</span><span>Voyage</span></div><a class="visit" href="https://www.atvoyages.fr/" target="_blank" rel="noopener">Visiter le site ↗</a></article>
-    <article class="card" data-c="site"><h4>Cap Casamance</h4><p>Vols et séjours vers Cap Skirring (Sénégal), avec recherche et demande de réservation au départ de Paris.</p><div class="tags"><span>Site web</span><span>Voyage</span></div><a class="visit" href="http://capcasamance.com/" target="_blank" rel="noopener">Visiter le site ↗</a></article>
-    <article class="card" data-c="site"><h4>Royal First Travel B2B</h4><p>Portail réservé aux agences partenaires : inscription, connexion et accès sécurisé.</p><div class="tags"><span>Portail B2B</span><span>Accès privé</span></div></article>
-
-    <article class="card" data-c="api"><h4>Hotix — Interface avec les hôtels</h4><p>Envoi des réservations vers le logiciel de gestion hôtelière, synchronisation des chambres et tarifs, import Excel, protection contre les doublons.</p><div class="tags"><span>PHP</span><span>cURL</span><span>API REST</span></div></article>
-    <article class="card" data-c="api"><h4>Lecture automatisée d'e-mails</h4><p>Lecture et exploitation automatique d'une boîte mail via IMAP.</p><div class="tags"><span>PHP</span><span>IMAP</span><span>Composer</span></div></article>
-  </div>
+  <div class="head"><h2>Compétences</h2></div>
+  <dl class="skills">
+    <dt>Back-end</dt><dd><div class="tags"><span>PHP 8</span><span>Symfony 7.4</span><span>Twig</span><span>PDO</span><span>Composer</span><span>Ruby</span></div></dd>
+    <dt>Front-end</dt><dd><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>jQuery</span><span>AJAX</span><span>Bootstrap</span><span>DataTables</span></div></dd>
+    <dt>Données</dt><dd><div class="tags"><span>SQL Server</span><span>MySQL</span><span>Access</span><span>API REST / JSON</span><span>XML</span><span>Excel / PDF</span></div></dd>
+    <dt>Conception</dt><dd><div class="tags"><span>Merise</span><span>UML</span><span>VS Code</span><span>NetBeans</span><span>Eclipse</span><span>XAMPP</span></div></dd>
+  </dl>
 </section>
 
 <section id="parcours">
-  <h3 class="t">Parcours</h3>
-  <div class="grid">
-    <div class="time">
-      <article><h4>Développeur Web — Logisoft</h4><small>2016 – aujourd'hui</small><ul><li>Spécifications de conception pour les clients</li><li>Développement et maintenance des applications</li><li>Mentorat hebdomadaire entre développeurs</li></ul></article>
-      <article><h4>Développeur Web — MSDEV</h4><small>2011 – 2012</small><ul><li>PBC (ProBusinessCenter)</li><li>Tabarka Music Jazz Festival</li><li>MedicaPlus, tourisme médical</li></ul></article>
-      <article><h4>Stages</h4><small>Tunisie Télécom (2010 – 2011) · STEG (2009 – 2010)</small></article>
+  <div class="head"><h2>Parcours</h2></div>
+  <div class="cols">
+    <div><h3>Expérience</h3>
+      <ul class="line">
+        <li><time>2016 – aujourd'hui</time><b>Développeur Web, Logisoft</b><small>Spécifications, développement, maintenance des applications clients et mentorat entre développeurs.</small></li>
+        <li><time>2011 – 2012</time><b>Développeur Web, MSDEV</b><small>ProBusinessCenter, Tabarka Music Jazz Festival et MedicaPlus.</small></li>
+        <li><time>2010 – 2011</time><b>Stage, Tunisie Télécom</b></li>
+        <li><time>2009 – 2010</time><b>Stage, STEG</b></li>
+      </ul>
     </div>
-    <div class="time">
-      <article><h4>Formation Symfony</h4><small>GCC Coaching &amp; Consulting · 2024</small></article>
-      <article><h4>Mastère en ingénierie des médias</h4><small>ISAMM · 2015</small></article>
-      <article><h4>Licence en Technique Informatique</h4><small>ISET Zaghouan · 2012</small></article>
-      <article><h4>Baccalauréat Technique Informatique</h4><small>Lycée Hannibal · 2009</small></article>
-      <article><h4>Langues</h4><small>Arabe · Français · Anglais · Espagnol (notions)</small></article>
+    <div><h3>Formation et langues</h3>
+      <ul class="line">
+        <li><time>2024</time><b>Formation Symfony</b><small>GCC Coaching &amp; Consulting</small></li>
+        <li><time>2015</time><b>Mastère en ingénierie des médias</b><small>ISAMM</small></li>
+        <li><time>2012</time><b>Licence en Technique Informatique</b><small>ISET Zaghouan</small></li>
+        <li><time>2009</time><b>Bac Technique Informatique</b><small>Lycée Hannibal</small></li>
+        <li><b>Langues</b><small>Arabe, français, anglais, notions d'espagnol</small></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -134,17 +278,20 @@ footer a{color:#8fd0f5}
 </main>
 
 <footer id="contact"><div class="wrap">
-  <h3>Travaillons ensemble</h3>
-  <p><a href="mailto:aouinimohamedamine1989@gmail.com">aouinimohamedamine1989@gmail.com</a></p>
-  <p><a href="tel:+21629780681">+216 29 78 06 81</a></p>
-  <p>Ezzehra, Jdaida — Mannouba, Tunisie</p>
+  <h2>Un projet en tête ?</h2>
+  <p>Parlons de votre application, de votre site ou de la modernisation d'un outil existant.</p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:aouinimohamedamine1989@gmail.com">M'envoyer un e-mail</a>
+    <a class="btn ghost" href="tel:+21629780681">+216 29 78 06 81</a>
+  </div>
+  <p class="legal">Aouini Mohamed Amine · aouinimohamedamine1989@gmail.com · Ezzehra, Jdaida, Mannouba</p>
 </div></footer>
 
 <script>
 const boutons = document.querySelectorAll('.filters button');
 boutons.forEach(b => b.addEventListener('click', () => {
   boutons.forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('#projets article').forEach(a => {
+  document.querySelectorAll('.card').forEach(a => {
     a.hidden = b.dataset.f !== 'all' && a.dataset.c !== b.dataset.f;
   });
 }));
